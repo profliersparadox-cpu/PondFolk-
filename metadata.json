@@ -1,0 +1,6 @@
+{
+  "name": "The Frog Society",
+  "description": "A whimsical storybook civilization of moss, ink, pond politics, mysteries, and distinguished amphibians.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
