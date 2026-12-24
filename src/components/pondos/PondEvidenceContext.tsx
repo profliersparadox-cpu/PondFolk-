@@ -83,8 +83,8 @@ export const BOARD_CANONICAL_THEORIES: CanonicalTheory[] = [
 const STARTER_EVIDENCE: BoardEvidenceCard[] = [
   {
     id: 'ev_yoda_boat',
-    title: 'Boat #01 · Welcome Trail',
-    caption: 'Folded cream paper boat waiting beside your cottage lane on Day 1.',
+    title: 'Boat #01 · Biscuit Cotton Note',
+    caption: 'Folded cream paper boat waiting beside your cottage lane—asking how Biscuit Cotton was!',
     sourceApp: 'postbox',
     sourceLabel: 'Postbox',
     category: 'Postbox',

@@ -26,8 +26,8 @@ export const STORYLINE_ACTS: StoryActDef[] = [
   {
     act: 1,
     code: 'TASK 01',
-    title: 'Welcome to the Pond',
-    objective: 'Read Yoda’s warm welcome note, write a quick reply in Postbox, and inspect the dusty pond photo inside Shibibble’s Library.',
+    title: 'Fresh From Biscuit Cotton',
+    objective: 'Settle into your new cottage after leaving Biscuit Cotton, read Yoda’s welcome note and the strange Biscuit Cotton envelope in Postbox, and inspect the dusty pond photo inside Shibibble’s Library.',
     discovery: 'All six neighbors are smiling together beside a lantern-lit pond… with the date carefully smudged out.',
     unlockNotice: 'Opens Detective Files — Case 001: The Forgotten Photograph',
     quickSteps: [

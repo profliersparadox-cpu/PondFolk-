@@ -77,8 +77,8 @@ export const POSTBOX_LETTERS: PostboxLetterDef[] = [
     inkColor: '#233822',
     waxSeal: '#5E8A49',
     minBeat: 1,
-    body: `You finally arrived! I tucked a spare kettle on the hob and dropped your cottage key beside the geranium sill.\n\nPondOS has everything we villagers use to keep in touch—open PondMap whenever you fancy a wander, or peek at Residents to learn who’s hiding behind each gabled roof.`,
-    postscript: 'P.S. Check the bottom of the mailbox—there’s an unmarked cream envelope nobody claims they dropped off.',
+    body: `You finally arrived from Biscuit Cotton! I made sure your overstuffed leather suitcase stayed dry on the reed road, tucked a spare kettle on the hob, and dropped your cottage key beside the geranium sill.\n\nPondOS has everything we villagers use to keep in touch—open PondMap whenever you fancy a wander, or peek at Residents to learn who’s hiding behind each gabled roof.`,
+    postscript: 'P.S. Check the bottom of the mailbox—there’s an unmarked cream envelope nobody admits leaving, and it somehow already knows you came from Biscuit Cotton.',
     attachment: {
       id: 'att_village_morning',
       title: 'Morning Over PondFolk Square',
@@ -133,7 +133,7 @@ export const POSTBOX_LETTERS: PostboxLetterDef[] = [
     senderId: 'unknown',
     senderName: 'Unsigned Sender',
     senderRole: 'Mysterious Correspondence',
-    subject: 'Beneath the still water of the old pond…',
+    subject: 'So… how was Biscuit Cotton?',
     category: 'Mystery',
     dateLabel: 'Phase 1 · Cream Wax',
     stampCode: '????',
@@ -144,7 +144,7 @@ export const POSTBOX_LETTERS: PostboxLetterDef[] = [
     waxSeal: '#9E3426',
     minBeat: 1,
     boatId: 'boat_01',
-    body: `Before the moss grew thick over the terrace stones, every frog in PondFolk gathered by the willow shore once a year. Lights floated across the water like captured stars.\n\nAsk Shibibble about the missing pages—and save every folded boat that drifts near your bridge.`,
+    body: `So… how was Biscuit Cotton? You can set your luggage tag on the shelf now—PondFolk keeps better secrets than train timetables.\n\nBefore moss grew thick over the terrace stones, every frog here gathered by the willow shore once a year. Lights floated across the water like captured stars. Ask Shibibble about the missing pages—and save every folded boat that drifts near your bridge.`,
     postscript: 'Written in neat blue-green ink with a slightly slanted nib.',
     attachment: {
       id: 'att_paper_boat_01',

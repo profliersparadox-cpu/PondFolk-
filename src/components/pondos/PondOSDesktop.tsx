@@ -4,6 +4,8 @@ import {
   Bell,
   CloudSun,
   Gift,
+  Luggage,
+  MailOpen,
   Menu,
   Palette,
   Pin,
@@ -15,7 +17,7 @@ import {
 } from 'lucide-react';
 import { NpcId } from '../../data/storyData';
 import { useGameState } from '../../context/GameStateContext';
-import { IMAGE_ASSETS } from '../../data/imageAssets';
+import { getNpcPortraitAsset, IMAGE_ASSETS } from '../../data/imageAssets';
 import {
   DEFAULT_PONDOS_PREFS,
   PONDOS_APPS,
@@ -208,18 +210,30 @@ export const PondOSDesktop: React.FC = () => {
     }
   }, [showMainMenu, closeMainMenu, setActiveModal]);
 
-  // Gentle welcome desktop notification + open Postbox hint once
+  // Gentle welcome desktop notification once arrival card is dismissed
   useEffect(() => {
-    if (welcomedRef.current) return;
+    if (!prefs.welcomeDismissed || welcomedRef.current) return;
     welcomedRef.current = true;
     const t = window.setTimeout(() => {
       pushToast(
-        `Good ${timePhase.toLowerCase()}, ${playerName}!`,
+        `Welcome from Biscuit Cotton, ${playerName}!`,
         'Yoda left a welcome note and one mysterious envelope in your Postbox.'
       );
-    }, 550);
+    }, 450);
     return () => window.clearTimeout(t);
-  }, [playerName, timePhase, pushToast]);
+  }, [prefs.welcomeDismissed, playerName, pushToast]);
+
+  // Allow dismissing the arrival welcome card with Escape
+  useEffect(() => {
+    if (prefs.welcomeDismissed) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setPrefs((prev) => ({ ...prev, welcomeDismissed: true }));
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [prefs.welcomeDismissed]);
 
   const updatePrefs = (patch: Partial<PondOSPrefs>) => {
     setPrefs((prev) => ({ ...prev, ...patch }));
@@ -1200,6 +1214,103 @@ export const PondOSDesktop: React.FC = () => {
           </div>
         </div>
       </footer>
+
+      {/* First-Boot Arrival Overlay: Fresh from Biscuit Cotton */}
+      {!prefs.welcomeDismissed && (() => {
+        const yodaPortrait = getNpcPortraitAsset('npc_yoda');
+        return (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Arrival in PondFolk"
+            onPointerDown={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[10005] bg-[#1F160E]/68 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+          >
+            <div className="pondos-bubble-pop relative w-full max-w-xl rounded-2xl overflow-hidden pondfolk-panel">
+              {/* Illustrated Arrival Banner */}
+              <div className="relative h-36 sm:h-40 overflow-hidden border-b-2 border-[#4A3828]/40 bg-[#2C2119]">
+                <img
+                  src={IMAGE_ASSETS.bgVillageDay}
+                  alt="PondFolk Village Square on arrival morning"
+                  className="w-full h-full object-cover scale-[1.04]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#221810]/92 via-[#221810]/48 to-[#221810]/20" />
+                <button
+                  type="button"
+                  onClick={() => updatePrefs({ welcomeDismissed: true })}
+                  aria-label="Enter PondOS desktop"
+                  className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#FAF1D8]/95 border border-[#4A3828]/45 flex items-center justify-center text-[#2C2119] hover:bg-[#FFF9EB] cursor-pointer shadow"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+                <div className="absolute bottom-3 left-4 right-4 flex items-end gap-3">
+                  <div className="w-16 h-16 rounded-full overflow-hidden bg-[#FAF3E3] border-2 border-[#F4D078] shadow-md shrink-0 relative">
+                    <img
+                      src={yodaPortrait.src}
+                      alt={yodaPortrait.alt}
+                      style={yodaPortrait.imgStyle}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider font-bold text-[#F4D078]">
+                      <Luggage className="w-3.5 h-3.5" />
+                      <span>Arrived from Biscuit Cotton · Day 01</span>
+                    </div>
+                    <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#FFF9EB] leading-tight">
+                      You’re new here, {playerName}
+                    </h2>
+                  </div>
+                </div>
+              </div>
+
+              {/* Storybook Arrival Letter Body */}
+              <div className="p-5 sm:p-6 space-y-4 bg-[#FAF3E3] text-[#2C2119]">
+                <div className="space-y-2.5 font-serif text-sm sm:text-[15px] leading-relaxed text-[#342619]">
+                  <p>
+                    You packed one overstuffed leather suitcase, latched the iron gate of{' '}
+                    <strong className="text-[#6E261B]">Biscuit Cotton</strong> behind you, and
+                    walked the reed road until the lanterns of{' '}
+                    <strong className="text-[#2E5E33]">PondFolk</strong> came into view. You’ve
+                    barely opened your new cottage windows—and already half the village seems to
+                    be peering out from behind their teacups.
+                  </p>
+                  <p>
+                    Your frayed{' '}
+                    <strong className="text-[#8B5E22]">Biscuit Cotton Luggage Tag</strong> is
+                    tucked safely inside <strong>My Keepsakes</strong>. Down in{' '}
+                    <strong>Postbox</strong>, <strong>Yoda</strong> left a warm kettle note—right
+                    next to an unmarked paper-boat envelope asking:{' '}
+                    <em className="text-[#7A2D22] font-semibold">
+                      “So… how was Biscuit Cotton?”
+                    </em>
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-[#4A3828]/20">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      updatePrefs({ welcomeDismissed: true });
+                      openApp('postbox');
+                    }}
+                    className="pondfolk-btn-honey px-4 py-2 text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer"
+                  >
+                    <MailOpen className="w-4 h-4" /> Open Yoda’s Welcome Mail
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => updatePrefs({ welcomeDismissed: true })}
+                    className="pondfolk-btn-parchment px-3.5 py-2 text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    Explore PondOS Desk
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       <PondOSMenuModal
         open={menuOpen}

@@ -335,6 +335,16 @@ export const PondOSMenuModal: React.FC<PondOSMenuModalProps> = ({
             >
               <RotateCcw className="w-3 h-3" /> Arrange Icons
             </button>
+            <button
+              type="button"
+              onClick={() => {
+                onUpdatePrefs({ welcomeDismissed: false });
+                onClose();
+              }}
+              className="pondfolk-btn-parchment px-2.5 py-1 text-[11px] inline-flex items-center gap-1"
+            >
+              <Play className="w-3 h-3" /> Arrival Intro
+            </button>
           </div>
 
           {!confirmReset ? (
@@ -353,6 +363,7 @@ export const PondOSMenuModal: React.FC<PondOSMenuModalProps> = ({
                   window.localStorage.removeItem('pondos_prefs_v1');
                   window.localStorage.removeItem('pondos_keepsake_meta_v1');
                   resetSaveFile();
+                  onUpdatePrefs({ welcomeDismissed: false });
                   setAct(1);
                   setConfirmReset(false);
                   onClose();
